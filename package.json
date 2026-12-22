@@ -1,0 +1,151 @@
+{
+  "name": "aurum-stage",
+  "productName": "AURUM Stage",
+  "version": "2.4.0",
+  "description": "A music visualizer for your desktop with holographic album art, synced lyrics and edge lighting.",
+  "main": "electron/main.js",
+  "author": "oyehroonn",
+  "license": "MIT",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:renderer": "node scripts/build.mjs --desktop",
+    "build:web": "node scripts/build.mjs --web",
+    "test": "node --test test/core.test.mjs",
+    "test:desktop": "npm run build && electron scripts/safety-test.js",
+    "start": "npm run build:renderer && electron .",
+    "dist:win": "npm run build:renderer && electron-builder --win",
+    "dist:mac": "npm run build:renderer && electron-builder --mac",
+    "dist": "npm run build:renderer && electron-builder"
+  },
+  "devDependencies": {
+    "@fontsource/bodoni-moda": "^5.3.0",
+    "@fontsource/jetbrains-mono": "^5.3.0",
+    "@fontsource/space-grotesk": "^5.3.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.1",
+    "esbuild": "^0.28.2",
+    "three": "^0.187.0"
+  },
+  "build": {
+    "appId": "com.aurum.stage",
+    "productName": "AURUM Stage",
+    "copyright": "AURUM",
+    "files": [
+      "electron/**",
+      "src/package.json",
+      "src/settings.js",
+      "src/visual/palettes.js",
+      "LICENSE",
+      "app/**",
+      "build/icon.png",
+      "build/tray*.png",
+      "package.json",
+      "!node_modules/koffi/build/koffi/{freebsd*,openbsd*,musl*}/**",
+      "!node_modules/koffi/{doc,src,vendor}/**"
+    ],
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.music",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "hardenedRuntime": true,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "gatekeeperAssess": false,
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "AURUM Stage listens to the room so the visuals can react to the music.",
+        "NSAudioCaptureUsageDescription": "AURUM Stage listens to your computer's audio output so the visuals can move with the beat.",
+        "NSScreenCaptureUsageDescription": "Needed on older macOS versions to capture system audio for the visualizer.",
+        "LSUIElement": true,
+        "NSAppleEventsUsageDescription": "AURUM reads the current song from Spotify or Music to show artwork and synced lyrics."
+      },
+      "files": [
+        "!node_modules/koffi/build/koffi/{linux*,win32*}/**"
+      ],
+      "x64ArchFiles": "**/koffi/build/koffi/darwin_*/koffi.node"
+    },
+    "dmg": {
+      "title": "AURUM Stage",
+      "background": null,
+      "window": {
+        "width": 540,
+        "height": 380
+      }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png",
+      "files": [
+        "!node_modules/koffi/build/koffi/{linux*,darwin*,win32_ia32}/**"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "shortcutName": "AURUM Stage",
+      "artifactName": "AURUM-Stage-Setup-${version}-${arch}.${ext}"
+    },
+    "portable": {
+      "artifactName": "AURUM-Stage-Portable-${version}.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "AudioVideo",
+      "files": [
+        "!node_modules/koffi/build/koffi/{darwin*,win32*}/**"
+      ]
+    }
+  },
+  "dependencies": {
+    "koffi": "^2.16.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oyehroonn/aurum-stage.git"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "overrides": {
+    "minimatch@>=9 <11": "^11.0.21",
+    "semver@7": "^7.8.6",
+    "tar@7": "^8.1.12",
+    "plist@3": "^5.0.1"
+  }
+}

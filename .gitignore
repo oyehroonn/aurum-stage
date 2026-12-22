@@ -1,0 +1,12 @@
+node_modules/
+/app/
+/dist-web/
+/release/
+*.log
+*.tgz
+.DS_Store
+.env
+.env.*
+*.p12
+*.pfx
+*.pem
